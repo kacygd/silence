@@ -1,0 +1,88 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "kacygd.silence",
+    "name": "Discord Silence",
+    "version": "v1.0.0",
+    "developer": "kacygd",
+    "description": "Mutes Discord when you reach a set percentage.",
+    "resources": {
+        "files": [
+            "resources/*.wav"
+        ],
+        "sprites": [
+            "resources/headphones.png",
+            "resources/dot-on.png",
+            "resources/dot-off.png"
+        ]
+    },
+    "settings": {
+        "enabled": {
+            "type": "bool",
+            "name": "Enable Mod",
+            "default": true
+        },
+        "cue": {
+            "type": "bool",
+            "name": "Play Sound Cues",
+            "default": true
+        },
+        "unmute-on-pause": {
+            "type": "bool",
+            "name": "Unmute on Pause",
+            "default": true
+        },
+        "in-practice": {
+            "type": "bool",
+            "name": "Use in Practice Mode",
+            "default": false
+        },
+        "in-startpos": {
+            "type": "bool",
+            "name": "Use with StartPos",
+            "default": false
+        },
+        "mute-sound": {
+            "type": "file",
+            "name": "Mute Sound",
+            "description": "Your own .wav file to play on mute. Leave at default to use the built-in sound.",
+            "default": "{mod_config_dir}/mute.wav",
+            "control": {
+                "dialog": "open",
+                "filters": [
+                    {
+                        "description": "WAV audio",
+                        "files": [
+                            "*.wav"
+                        ]
+                    }
+                ]
+            }
+        },
+        "unmute-sound": {
+            "type": "file",
+            "name": "Unmute Sound",
+            "description": "Your own .wav file to play on unmute. Leave at default to use the built-in sound.",
+            "default": "{mod_config_dir}/unmute.wav",
+            "control": {
+                "dialog": "open",
+                "filters": [
+                    {
+                        "description": "WAV audio",
+                        "files": [
+                            "*.wav"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "geode.node-ids": {
+            "version": ">=v1.23.0",
+            "required": true
+        }
+    }
+}
